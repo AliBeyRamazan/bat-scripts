@@ -1,0 +1,33 @@
+@echo off
+echo WINDOWS DETAYLI TEMIZLIK
+echo =========================
+
+:: Windows Update Cache Temizligi
+echo Windows Update cache temizleniyor...
+net stop wuauserv
+net stop bits
+rd /s /q C:\Windows\SoftwareDistribution
+net start wuauserv
+net start bits
+
+:: Eski Windows Yedekleri (Windows.old)
+echo Eski Windows kurulumlari temizleniyor...
+rd /s /q C:\Windows.old
+
+:: Prefetch Temizligi
+echo Prefetch dosyalari temizleniyor...
+del /q/f/s C:\Windows\Prefetch\*
+
+:: MiniDumps ve Loglar
+echo Hata raporlari temizleniyor...
+del /q/f/s C:\Windows\Minidump\*
+del /q/f/s C:\Windows\Logs\CBS\*
+
+:: Tarayici Cache'leri (Chrome, Edge, Firefox)
+echo Tarayici cache'leri temizleniyor...
+rd /s /q "%LOCALAPPDATA%\Google\Chrome\User Data\Default\Cache"
+rd /s /q "%LOCALAPPDATA%\Microsoft\Edge\User Data\Default\Cache"
+rd /s /q "%LOCALAPPDATA%\Mozilla\Firefox\Profiles\*\cache2"
+
+echo Temizlik tamamlandi!
+pause
